@@ -20,10 +20,7 @@ class IListener {
 
 class ProgressPrinterListener : public IListener {
   public:
-	void pre_file_copy([[maybe_unused]] Entry const& source, fs::path const& destination) override {
-		m_path = destination.generic_string();
-	}
-
+	void pre_file_copy(Entry const& source, fs::path const& destination) override;
 	void on_file_copy_progress(Progress const& progress) override;
 	void post_file_copy(Progress const& progress, Result<void> const& result) override;
 
