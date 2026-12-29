@@ -18,7 +18,7 @@ module fcopy.util;
 namespace fcopy {
 namespace util {
 namespace {
-[[nodiscard]] auto elide_stem(std::string_view const filename, std::size_t const max_width) -> std::string {
+[[nodiscard]] auto elide_filename(std::string_view const filename, std::size_t const max_width) -> std::string {
 	if (filename.length() <= max_width) {
 		return std::string{filename};
 	}
@@ -98,7 +98,7 @@ class PathElider {
 
 	void fill_output() {
 		if (!push_output(m_input.filename)) {
-			push_output(elide_stem(m_input.filename, m_remaining_width));
+			push_output(elide_filename(m_input.filename, m_remaining_width));
 			return;
 		}
 
