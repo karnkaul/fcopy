@@ -75,8 +75,8 @@ auto Agent::copy_paths(std::span<fs::path const> sources, fs::path const& target
 	return ret;
 }
 
-auto Agent::copy_path(fs::path source, fs::path const& destination) -> ExitCode {
-	auto entry = to_entry(std::move(source));
+auto Agent::copy_path(fs::path const& source, fs::path const& destination) -> ExitCode {
+	auto entry = to_entry(source);
 	if (!entry) {
 		return handle_error(entry.error());
 	}
