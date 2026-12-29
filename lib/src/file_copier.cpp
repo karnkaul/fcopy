@@ -59,8 +59,8 @@ void TransferMeter::update(std::uint64_t const transferred) {
 	m_rate = to_byte_count(static_cast<std::uint64_t>(bytes_per_second));
 }
 
-auto FileCopier::copy_file(fs::path source, fs::path destination) -> Result<void> {
-	auto entry = to_entry(std::move(source));
+auto FileCopier::copy_file(fs::path const& source, fs::path destination) -> Result<void> {
+	auto entry = to_entry(source);
 	if (!entry) {
 		return std::unexpected{std::move(entry.error())};
 	}

@@ -1,6 +1,23 @@
 module fcopy.listener;
 
+import fcopy.util;
+
 namespace fcopy {
+namespace {
+constexpr std::string_view wrap_v{"[100%]  [1023.4KiB/s]"};
+} // namespace
+
+void ProgressPrinterListener::pre_file_copy([[maybe_unused]] Entry const& source, fs::path const& destination) {
+	auto const terminal_width = util::get_terminal_width();
+	auto const max_width = terminal_width - static_cast<int>(wrap_v.size());
+	if (max_width <= 0) {
+		m_path = destination.generic_string();
+	} else {
+		auto path = util::build_elided(destination, static_cast<std::size_t>(max_width));
+		m_path = std::move(path).value_or(destination.generic_string());
+	}
+}
+
 void ProgressPrinterListener::on_file_copy_progress(Progress const& progress) {
 	if (!m_line.empty()) {
 		clear_line();

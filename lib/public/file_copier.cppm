@@ -24,7 +24,7 @@ class FileCopier {
 		return entry_type == EntryType::RegularFile;
 	}
 
-	[[nodiscard]] auto copy_file(fs::path source, fs::path destination) -> Result<void>;
+	[[nodiscard]] auto copy_file(fs::path const& source, fs::path destination) -> Result<void>;
 	[[nodiscard]] auto copy_file(Entry source, fs::path destination) -> Result<void>;
 
 	void reset_transfer_rate();

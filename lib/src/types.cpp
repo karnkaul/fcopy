@@ -68,13 +68,13 @@ auto fcopy::to_byte_count(std::uint64_t const byte_count) -> ByteCount {
 	return ret;
 }
 
-auto fcopy::to_entry(fs::path path) -> Result<Entry> {
+auto fcopy::to_entry(fs::path const& path) -> Result<Entry> {
 	if (!fs::exists(path)) {
 		return to_error(Error::Type::InvalidArgument, std::format("Nonexistent path: {}", path.generic_string()));
 	}
 
 	auto const entry_type = to_entry_type(path);
-	auto ret = Entry{.path = std::move(path), .type = entry_type};
+	auto ret = Entry{.path = fs::canonical(path), .type = entry_type};
 	if (ret.type == EntryType::RegularFile) {
 		ret.size = fs::file_size(ret.path);
 	}

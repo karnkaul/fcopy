@@ -68,7 +68,7 @@ struct Progress {
 [[nodiscard]] auto to_error(Error::Type type, std::string_view message) -> std::unexpected<Error>;
 
 [[nodiscard]] auto to_byte_count(std::uint64_t byte_count) -> ByteCount;
-[[nodiscard]] auto to_entry(fs::path path) -> Result<Entry>;
+[[nodiscard]] auto to_entry(fs::path const& path) -> Result<Entry>;
 } // namespace fcopy
 
 template <>
